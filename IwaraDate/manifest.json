@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Iwara 下载日期",
+  "description": "按浏览器的已完成下载记录，在 Iwara 视频缩略图底部显示最近下载日期。仅在本机匹配 ID。",
+  "version": "1.0.0",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "downloads"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.iwara.tv/*",
+        "https://iwara.tv/*",
+        "https://www.iwara.ai/*",
+        "https://iwara.ai/*",
+        "https://www.iwara.moe/*",
+        "https://iwara.moe/*"
+      ],
+      "js": [
+        "cards.js"
+      ],
+      "css": [
+        "cards.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Iwara 下载日期",
+    "default_popup": "popup.html"
+  }
+}
